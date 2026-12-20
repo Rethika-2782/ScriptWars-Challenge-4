@@ -242,3 +242,87 @@ mark.hl { background: rgba(255,199,107,0.45); color: #fff; padding: 0 1px; borde
 @media (prefers-reduced-motion: reduce) {
   .btn, .chip { transition: none; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Classic CRT terminal restyle
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #020a04;
+  --bg-2: #041208;
+  --panel: #061a0c;
+  --line: rgba(51, 255, 102, 0.16);
+  --line-strong: rgba(51, 255, 102, 0.42);
+  --text: #b6ffc4;
+  --muted: #3f7a4a;
+  --signal: #33ff66;
+  --mint: #66ff99;
+  --amber: #ffb347;
+  --red: #ff5555;
+  --violet: #cc99ff;
+}
+
+/* Phosphor glow on text */
+body { text-shadow: 0 0 1px rgba(51, 255, 102, 0.25); }
+.log-row, .stat-value, .brand-name, .footbar { text-shadow: 0 0 4px rgba(51, 255, 102, 0.35); }
+.level-error .log-level, .level-error .log-msg { text-shadow: 0 0 4px rgba(255, 85, 85, 0.4); }
+.level-warn .log-level { text-shadow: 0 0 4px rgba(255, 179, 71, 0.4); }
+
+/* CRT vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* Scanlines */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Subtle flicker */
+@keyframes crtFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.97; }
+}
+.log-viewport { animation: crtFlicker 6s steps(2, end) infinite; }
+
+/* Retro panel borders */
+.topbar, .toolbar, .side, .footbar {
+  border-color: var(--line-strong);
+  box-shadow: inset 0 0 0 1px rgba(51, 255, 102, 0.06);
+}
+.btn, .chip, .search-input {
+  border-radius: 2px;
+  font-family: var(--font-mono);
+}
+.chip { letter-spacing: 0.16em; }
+
+/* Terminal window title feel */
+.brand-mark { text-shadow: 0 0 8px var(--signal); }
+.brand-name { text-transform: uppercase; letter-spacing: 0.18em; }
+
+/* Cursor blink on search */
+.search-input { caret-color: var(--signal); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .log-viewport { animation: none; }
+  body::before, body::after { display: none; }
+}
